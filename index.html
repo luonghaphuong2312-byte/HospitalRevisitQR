@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - Hệ thống Tiếp đón & Tái khám QR</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/hospital-ui.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-left">
+      <div class="brand-box">
+        <div class="hospital-cross-icon"><div class="cross-shape"></div></div>
+        <div class="brand-title">
+          <h2>BỆNH VIỆN ĐA KHOA QUỐC TẾ AN LÃO</h2>
+          <span>HỆ THỐNG TIẾP ĐÓN &amp; TÁI KHÁM QR</span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-tag">TIẾP ĐÓN NHANH CHÓNG · GIẢM THỜI GIAN CHỜ ĐỢI</div>
+        <h1 class="hero-title">Check-in tái khám một chạm qua mã QR.</h1>
+        <p class="hero-desc">
+          Giải pháp xác nhận đến khám trực tiếp tại quầy tiếp đón và cửa phòng khám chuyên khoa dành cho bệnh nhân ngoại trú.
+        </p>
+
+        <div class="feature-box">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fa-solid fa-qrcode"></i></div>
+            <div>
+              <h4>Xác thực tức thì dưới 1.5 giây</h4>
+              <p>Đồng bộ hàng đợi khám bệnh theo thời gian thực</p>
+            </div>
+          </div>
+          <ul class="step-list">
+            <li><span class="step-num">1</span> Quét mã QR đặt tại quầy tiếp đón hoặc cửa phòng khám</li>
+            <li><span class="step-num">2</span> Hệ thống đối chiếu lịch hẹn tái khám &amp; mốc giờ đến</li>
+            <li><span class="step-num">3</span> Nhận phiếu xác nhận &amp; theo dõi lượt gọi khám</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="auth-footer-left">
+        © 2026 Phòng CNTT · Bệnh viện Đa khoa Quốc tế An Lão · Hotline nội bộ: 1900
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="form-container">
+        <span class="portal-badge">CỔNG TRUY CẬP BỆNH VIỆN</span>
+        <h2 class="form-title">Đăng nhập hệ thống</h2>
+        <p class="form-subtitle">
+          Sử dụng Mã bệnh nhân (BN...), Email hoặc Tài khoản nhân viên y tế.
+        </p>
+
+        <div id="authMessage" class="status-alert"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginAccount">Mã bệnh nhân / Tài khoản cán bộ</label>
+            <div class="input-wrapper">
+              <input type="text" id="loginAccount" class="form-control" placeholder="VD: BN001 hoặc BS004" required />
+              <i class="fa-regular fa-user toggle-pwd" style="pointer-events:none;"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Mật khẩu</label>
+            <div class="input-wrapper">
+              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••••••" required />
+              <i class="fa-regular fa-eye toggle-pwd" data-target="loginPassword"></i>
+            </div>
+          </div>
+
+          <div class="form-helper-row">
+            <span>Nhấn biểu tượng mắt để hiện mật khẩu</span>
+            <a href="#" id="forgotPwdBtn">Quên mật khẩu?</a>
+          </div>
+
+          <button type="submit" id="loginBtn" class="btn-primary" style="width:100%;">
+            Đăng nhập <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="demo-accounts-box">
+          <strong>Truy cập nhanh giao diện theo vai trò (Demo):</strong>
+          <div class="demo-chip-row">
+            <button type="button" class="demo-chip" onclick="window.location.href='patient.html'">Cổng Bệnh nhân (BN001)</button>
+            <button type="button" class="demo-chip" onclick="window.location.href='doctor.html'">Cổng Bác sĩ (BS004)</button>
+            <button type="button" class="demo-chip" onclick="window.location.href='admin.html'">Cổng Quản trị (QT01)</button>
+          </div>
+        </div>
+
+        <div class="switch-auth">
+          Bệnh nhân tái khám lần đầu dùng hệ thống? <a href="register.html">Đăng ký hồ sơ</a>
+        </div>
+        <div class="support-note">
+          Cần hỗ trợ tại viện? Liên hệ Quầy Hướng dẫn Tầng 1 hoặc Hotline 1900
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

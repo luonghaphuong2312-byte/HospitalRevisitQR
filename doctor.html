@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Bác sĩ & Tiếp đón - Bệnh viện ĐKQT An Lão</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/hospital-ui.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body class="dashboard-body">
+  <aside class="sidebar">
+    <div>
+      <div class="brand-box">
+        <div class="hospital-cross-icon"><div class="cross-shape"></div></div>
+        <div class="brand-title">
+          <h3>BỆNH VIỆN ĐA KHOA<br>QUỐC TẾ AN LÃO</h3>
+          <span>Hệ thống Tiếp đón QR</span>
+        </div>
+      </div>
+
+      <div class="role-pill">CỔNG BÁC SĨ / TIẾP ĐÓN</div>
+
+      <ul class="nav-list">
+        <li class="nav-item active" data-tab="createQrTab">Tạo phiên tiếp đón QR</li>
+        <li class="nav-item" data-tab="realtimeQueueTab">Danh sách bệnh nhân check-in</li>
+        <li class="nav-item" data-tab="clinicRoomsTab">Phòng khám phụ trách</li>
+        <li class="nav-item" data-tab="shiftStatsTab">Thống kê ca khám</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="support-card">
+        <strong>Hỗ trợ kỹ thuật CNTT</strong>
+        Phòng CNTT – Tầng 1
+        <a href="tel:1900">Hotline nội bộ: 1900</a>
+      </div>
+      <button id="logoutBtn" class="logout-btn">
+        <i class="fa-regular fa-square"></i> Đăng xuất tài khoản
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="breadcrumb" id="doctorBreadcrumb">Bác sĩ &amp; Tiếp đón / Khởi tạo phiên tiếp đón &amp; Sinh mã QR</div>
+      <div class="user-chip">
+        <div>
+          <strong id="doctorNameDisplay">BS. Trần Văn Hùng</strong>
+          <span id="doctorMetaDisplay">Bác sĩ Chuyên khoa Nội · Phòng Khám Nội 01</span>
+        </div>
+        <div class="avatar-circle" id="doctorAvatar">BS</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- TAB 1: KHỞI TẠO PHIÊN TIẾP ĐÓN VÀ SINH MÃ QR CODE -->
+      <section id="createQrTab" class="tab-section active">
+        <div class="page-head">
+          <div>
+            <h1>Khởi tạo phiên tiếp đón và sinh mã QR Code</h1>
+            <p>Tạo mã QR gắn với khoa/phòng khám và khung thời gian hợp lệ để bệnh nhân quét check-in khi đến khám</p>
+          </div>
+        </div>
+
+        <div class="qr-builder-grid">
+          <div class="panel-card" style="margin-bottom:0;">
+            <div class="card-head-row" style="border:none; padding-bottom:0;">
+              <h3>Thông tin phiên tiếp đón mới</h3>
+            </div>
+            <form id="createReceptionSessionForm">
+              <div class="form-group">
+                <label>Tên phiên tiếp đón</label>
+                <input type="text" id="sessionTitleInput" class="form-control" value="Tiếp đón Khám Nội tổng quát – Ca sáng" required />
+              </div>
+              <div class="form-group">
+                <label>Khoa / Phòng khám áp dụng</label>
+                <select id="sessionClinicSelect" class="form-control">
+                  <option value="PK_NOI_01">PK_NOI_01 – Phòng Khám Nội 01 (Tầng 2)</option>
+                  <option value="PK_TIM_02">PK_TIM_02 – Phòng Khám Tim mạch 02 (Tầng 2)</option>
+                  <option value="PK_TIEPDON">PK_TIEPDON – Quầy Tiếp đón Trung tâm (Tầng 1)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Thời điểm bắt đầu mở quét (startAt)</label>
+                <input type="text" id="sessionStartInput" class="form-control" value="15/10/2026 07:30" required />
+              </div>
+              <div class="form-group">
+                <label>Mốc tính đúng hẹn / trễ hẹn (lateAfter)</label>
+                <input type="text" id="sessionLateInput" class="form-control" value="15/10/2026 08:30" required />
+              </div>
+              <div class="form-group">
+                <label>Thời điểm kết thúc phiên (endAt)</label>
+                <input type="text" id="sessionEndInput" class="form-control" value="15/10/2026 11:30" required />
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%; padding:12px;">
+                <i class="fa-solid fa-bolt"></i> Tạo phiên tiếp đón &amp; Sinh mã QR
+              </button>
+            </form>
+          </div>
+
+          <div class="panel-card qr-preview-box" style="margin-bottom:0;">
+            <div class="qr-top-meta">
+              <span class="pill-open" id="sessionStatusBadge">● ĐANG MỞ PHIÊN</span>
+              <span class="session-id-text" id="sessionIdLabel">Session ID: SES_20261015_N01</span>
+            </div>
+
+            <div class="qr-center-stage">
+              <h2>MÃ QR CHECK-IN KHÁM BỆNH</h2>
+              <div class="qr-room-link" id="qrRoomSubtitle">Phòng Khám Nội 01 · Tầng 2 – Khu A</div>
+              <div id="receptionQrCanvas" class="qr-frame"></div>
+              <div class="qr-validity" id="qrValidityText">Hiệu lực: 07:30 - 11:30 (Đúng hẹn trước 08:30)</div>
+              <div class="qr-count-green">Đã check-in trong phiên: <span id="sessionCheckedInCount">18 bệnh nhân</span></div>
+            </div>
+
+            <div class="qr-footer-btns">
+              <button type="button" onclick="window.print()" class="btn-outline-blue">In / Phóng to mã QR</button>
+              <button type="button" id="closeReceptionSessionBtn" class="btn-soft-red">Đóng phiên tiếp đón</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: DANH SÁCH BỆNH NHÂN ĐÃ CHECK-IN (THỜI GIAN THỰC) -->
+      <section id="realtimeQueueTab" class="tab-section">
+        <div class="page-head">
+          <div>
+            <h1>Danh sách bệnh nhân đã check-in (Thời gian thực)</h1>
+            <p>Tự động đồng bộ từ Cloud Firestore (onSnapshot) ngay khi bệnh nhân quét mã QR tại cửa phòng khám</p>
+          </div>
+          <span class="badge-pill bg-green" style="padding:8px 18px; font-size:13px;">● Đồng bộ Realtime</span>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="kpi-card">
+            <div class="label">Tổng lượt check-in hôm nay</div>
+            <div class="val" id="qTotalCheckin">42</div>
+            <div class="sub">Phòng Khám Nội 01</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Đến đúng hẹn (on_time)</div>
+            <div class="val green" id="qOnTimeCount">36 (85.7%)</div>
+            <div class="sub">Trước 08:30 sáng</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Đến trễ hẹn (late)</div>
+            <div class="val amber" id="qLateCount">6 (14.3%)</div>
+            <div class="sub">Sau 08:30 sáng</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Đang chờ khám</div>
+            <div class="val blue" id="qWaitingCount">8</div>
+            <div class="sub">Sẵn sàng điều phối</div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Mã BN</th>
+                <th>Họ tên bệnh nhân</th>
+                <th>Giờ quét QR</th>
+                <th>Phân loại giờ</th>
+                <th>Trạng thái khám</th>
+                <th style="text-align:center;">Điều phối</th>
+              </tr>
+            </thead>
+            <tbody id="patientQueueTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: PHÒNG KHÁM PHỤ TRÁCH -->
+      <section id="clinicRoomsTab" class="tab-section">
+        <div class="page-head">
+          <div>
+            <h1>Phòng khám phụ trách</h1>
+            <p>Thông tin điểm đặt mã QR và nhân sự phối hợp tiếp đón trong ca trực</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card" style="margin-bottom:0;">
+            <div class="card-head-row">
+              <h3>PK_NOI_01 · Phòng Khám Nội 01</h3>
+              <span class="badge badge-active">Đang hoạt động</span>
+            </div>
+            <p style="font-size:13.5px; margin-bottom:8px;"><strong>Vị trí:</strong> Tầng 2 – Khu A (Đối diện thang máy số 2)</p>
+            <p style="font-size:13.5px; margin-bottom:8px;"><strong>Bác sĩ chính:</strong> BS. Trần Văn Hùng (Mã BS004)</p>
+            <p style="font-size:13.5px; margin-bottom:8px;"><strong>Điều dưỡng hỗ trợ:</strong> ĐD. Nguyễn Thị Hạnh</p>
+            <p style="font-size:13.5px;"><strong>Thiết bị QR tại cửa:</strong> Bảng mica QR cố định &amp; Màn hình gọi số LED</p>
+          </div>
+
+          <div class="panel-card" style="margin-bottom:0;">
+            <div class="card-head-row">
+              <h3>Yêu cầu dời lịch từ bệnh nhân</h3>
+              <span class="badge badge-amber">1 yêu cầu mới</span>
+            </div>
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:12px; font-size:13px;">
+              <strong>BN001 · Phạm Thị Tuyết Ngân</strong>
+              <p style="color:#475569; margin:4px 0 8px;">Xin chuyển lịch tái khám sang sáng 18/10/2026 do bận công tác.</p>
+              <button type="button" class="btn-primary" style="padding:6px 12px; font-size:12px;" onclick="alert('Đã xác nhận dời lịch cho BN001!')">Duyệt dời lịch</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: THỐNG KÊ CA KHÁM -->
+      <section id="shiftStatsTab" class="tab-section">
+        <div class="page-head">
+          <div>
+            <h1>Thống kê ca khám trong ngày</h1>
+            <p>Báo cáo tổng hợp lượt tiếp nhận tái khám tại Phòng Khám Nội 01</p>
+          </div>
+          <button type="button" onclick="window.print()" class="btn btn-primary">
+            <i class="fa-solid fa-print"></i> In biên bản ca khám
+          </button>
+        </div>
+
+        <div class="kpi-grid-3">
+          <div class="kpi-card">
+            <div class="label">Tổng bệnh nhân đã khám xong</div>
+            <div class="value green">34 bệnh nhân</div>
+            <div class="note">Hoàn tất kê đơn &amp; hẹn tái khám</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Đang trong phòng khám</div>
+            <div class="value amber">1 bệnh nhân</div>
+            <div class="note">BN102 · Lê Văn Cường</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Thời gian chờ trung bình</div>
+            <div class="value blue">11 phút</div>
+            <div class="note">Tính từ lúc quét QR đến khi gọi vào</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const bcMap = {
+        createQrTab: "Bác sĩ & Tiếp đón / Khởi tạo phiên tiếp đón & Sinh mã QR",
+        realtimeQueueTab: "Bác sĩ & Tiếp đón / Theo dõi tiếp nhận thời gian thực (Realtime)",
+        clinicRoomsTab: "Bác sĩ & Tiếp đón / Phòng khám phụ trách",
+        shiftStatsTab: "Bác sĩ & Tiếp đón / Thống kê ca khám"
+      };
+      document.querySelectorAll(".nav-item[data-tab]").forEach((item) => {
+        item.addEventListener("click", () => {
+          const id = item.dataset.tab;
+          document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.tab === id));
+          document.querySelectorAll(".tab-section").forEach((s) => s.classList.toggle("active", s.id === id));
+          document.getElementById("doctorBreadcrumb").textContent = bcMap[id] || "";
+        });
+      });
+
+      const qrBox = document.getElementById("receptionQrCanvas");
+      if (qrBox && window.QRCode) {
+        new QRCode(qrBox, { text: "SES_20261015_N01", width: 205, height: 205 });
+      }
+
+      let rows = [
+        { stt: "01", code: "BN001", name: "Phạm Thị Tuyết Ngân", time: "07:48:12", punc: "on_time", status: "waiting" },
+        { stt: "02", code: "BN102", name: "Lê Văn Cường", time: "07:55:04", punc: "on_time", status: "in_progress" },
+        { stt: "03", code: "BN103", name: "Vũ Thị Làn Hoa", time: "08:12:39", punc: "on_time", status: "completed" },
+        { stt: "04", code: "BN108", name: "Nguyễn Đức Mạnh", time: "08:41:15", punc: "late", status: "waiting" },
+        { stt: "05", code: "BN114", name: "Trần Thu Trang", time: "08:46:50", punc: "late", status: "waiting" }
+      ];
+
+      function renderQueue() {
+        const tbody = document.getElementById("patientQueueTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = rows.map((r, i) => {
+          const puncHtml = r.punc === "on_time"
+            ? `<span class="badge-pill bg-green">Đúng hẹn</span>`
+            : `<span class="badge-pill bg-amber">Trễ hẹn</span>`;
+
+          let stHtml = `<span class="badge-pill bg-blue">Đang chờ</span>`;
+          let actHtml = `<button class="btn-dispatch btn-blue-solid" onclick="stepStatus(${i})">Tiếp nhận khám</button>`;
+
+          if (r.status === "in_progress") {
+            stHtml = `<span class="badge-pill bg-amber">Đang khám</span>`;
+            actHtml = `<button class="btn-dispatch btn-green-solid" onclick="stepStatus(${i})">Hoàn tất</button>`;
+          } else if (r.status === "completed") {
+            stHtml = `<span class="badge-pill bg-gray">Hoàn tất</span>`;
+            actHtml = `<span style="color:#94A3B8;">—</span>`;
+          }
+
+          return `
+            <tr>
+              <td>${r.stt}</td>
+              <td><strong style="color:#1D63ED;">${r.code}</strong></td>
+              <td><strong>${r.name}</strong></td>
+              <td>${r.time}</td>
+              <td>${puncHtml}</td>
+              <td>${stHtml}</td>
+              <td style="text-align:center;">${actHtml}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      window.stepStatus = function (idx) {
+        if (rows[idx].status === "waiting") rows[idx].status = "in_progress";
+        else if (rows[idx].status === "in_progress") rows[idx].status = "completed";
+        renderQueue();
+      };
+      renderQueue();
+    })();
+  </script>
+  <script type="module" src="js/doctor.js"></script>
+</body>
+</html>

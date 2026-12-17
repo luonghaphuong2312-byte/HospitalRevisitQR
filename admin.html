@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Quản trị Hệ thống - Bệnh viện ĐKQT An Lão</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/hospital-ui.css" />
+</head>
+<body class="dashboard-body">
+  <aside class="sidebar">
+    <div>
+      <div class="brand-box">
+        <div class="hospital-cross-icon"><div class="cross-shape"></div></div>
+        <div class="brand-title">
+          <h3>BỆNH VIỆN ĐA KHOA<br>QUỐC TẾ AN LÃO</h3>
+          <span>Hệ thống Tiếp đón QR</span>
+        </div>
+      </div>
+
+      <div class="role-pill">CỔNG QUẢN TRỊ HỆ THỐNG</div>
+
+      <ul class="nav-list">
+        <li class="nav-item" data-tab="overviewTab">Thống kê tổng quan</li>
+        <li class="nav-item active" data-tab="usersTab">Quản lý người dùng</li>
+        <li class="nav-item" data-tab="departmentsTab">Danh mục Khoa / Phòng</li>
+        <li class="nav-item" data-tab="qrMonitorTab">Giám sát phiên QR</li>
+        <li class="nav-item" data-tab="checkinLogsTab">Nhật ký check-in</li>
+        <li class="nav-item" data-tab="settingsTab">Cấu hình hệ thống</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="support-card">
+        <strong>Hỗ trợ kỹ thuật CNTT</strong>
+        Phòng CNTT – Tầng 1
+        <a href="tel:1900">Hotline nội bộ: 1900</a>
+      </div>
+      <button id="logoutBtn" class="logout-btn">
+        <i class="fa-regular fa-square"></i> Đăng xuất tài khoản
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="breadcrumb" id="topBreadcrumb">Quản trị viên / Quản lý người dùng &amp; Phân quyền</div>
+      <div class="user-chip">
+        <div>
+          <strong id="userNameDisplay">Quản trị viên hệ thống</strong>
+          <span>Phòng CNTT – Bệnh viện ĐKQT An Lão</span>
+        </div>
+        <div class="avatar-circle" id="userAvatar">QT</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- =========================================================
+           TAB 1: THỐNG KÊ TỔNG QUAN TOÀN VIỆN
+           ========================================================= -->
+      <section id="overviewTab" class="tab-section">
+        <div class="page-head">
+          <div>
+            <h1>Thống kê tổng quan toàn viện</h1>
+            <p>Bức tranh tiếp đón bệnh nhân tái khám qua mã QR · Dữ liệu đồng bộ thời gian thực</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" onclick="alert('Đã xuất báo cáo thống kê Excel!')" class="btn btn-outline">
+              <i class="fa-solid fa-file-excel" style="color:#15803D;"></i> Xuất Excel
+            </button>
+            <button type="button" onclick="window.print()" class="btn btn-primary">
+              <i class="fa-solid fa-print"></i> In báo cáo
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="kpi-card">
+            <div class="label">Tổng lượt check-in hôm nay <i class="fa-solid fa-qrcode" style="color:#1D63ED;"></i></div>
+            <div class="value">214</div>
+            <div class="note">Tăng 12% so với hôm qua</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Tỷ lệ đến đúng hẹn <i class="fa-regular fa-circle-check" style="color:#15803D;"></i></div>
+            <div class="value green">86.4%</div>
+            <div class="note">185 / 214 bệnh nhân tái khám</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Phiên QR đang hoạt động <i class="fa-solid fa-tower-broadcast" style="color:#1D63ED;"></i></div>
+            <div class="value blue">6 phòng</div>
+            <div class="note">Tại Khu A &amp; Khu B</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Thời gian tiếp nhận TB <i class="fa-solid fa-bolt" style="color:#D97706;"></i></div>
+            <div class="value amber">1.2 giây</div>
+            <div class="note">Giảm 75% thời gian xếp hàng</div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card" style="margin-bottom:0;">
+            <div class="card-head-row">
+              <h3>Lưu lượng check-in theo khung giờ</h3>
+              <span>Hôm nay (07:00 – 16:30)</span>
+            </div>
+            <div class="bar-chart">
+              <div class="bar-col">
+                <div class="bar-fill peak" style="height:92%;"><span class="bar-val">78</span></div>
+                <span class="bar-lbl">07:30–09:00</span>
+              </div>
+              <div class="bar-col">
+                <div class="bar-fill" style="height:68%;"><span class="bar-val">54</span></div>
+                <span class="bar-lbl">09:00–11:30</span>
+              </div>
+              <div class="bar-col">
+                <div class="bar-fill" style="height:58%;"><span class="bar-val">46</span></div>
+                <span class="bar-lbl">13:30–15:00</span>
+              </div>
+              <div class="bar-col">
+                <div class="bar-fill" style="height:44%;"><span class="bar-val">36</span></div>
+                <span class="bar-lbl">15:00–16:30</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-bottom:0;">
+            <div class="card-head-row">
+              <h3>Tỷ lệ tái khám đúng hẹn theo Chuyên khoa</h3>
+              <span>Mốc chuẩn quy định</span>
+            </div>
+            <div class="prog-item">
+              <div class="prog-top"><span>Khoa Khám Nội tổng quát</span><span style="color:#1D63ED;">91.2%</span></div>
+              <div class="prog-track"><div class="prog-bar" style="width:91.2%;"></div></div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-top"><span>Chuyên khoa Tim mạch</span><span style="color:#1D63ED;">88.5%</span></div>
+              <div class="prog-track"><div class="prog-bar" style="width:88.5%;"></div></div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-top"><span>Khoa Sản phụ khoa</span><span style="color:#1D63ED;">84.0%</span></div>
+              <div class="prog-track"><div class="prog-bar" style="width:84%;"></div></div>
+            </div>
+            <div class="prog-item">
+              <div class="prog-top"><span>Khoa Nhi &amp; Xét nghiệm</span><span style="color:#1D63ED;">81.6%</span></div>
+              <div class="prog-track"><div class="prog-bar" style="width:81.6%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-head-row">
+            <h3>Tình hình tiếp đón theo từng phòng khám</h3>
+            <span>Cập nhật trực tiếp từ quầy tiếp nhận</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Mã phòng</th>
+                <th>Tên phòng khám</th>
+                <th>Bác sĩ phụ trách</th>
+                <th>Đã check-in</th>
+                <th>Đang chờ khám</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-link">PK_NOI_01</span></td>
+                <td><strong>Phòng Khám Nội 01 (Tầng 2)</strong></td>
+                <td>BS. Trần Văn Hùng</td>
+                <td>42 lượt</td>
+                <td>8 bệnh nhân</td>
+                <td><span class="badge badge-active">Đang tiếp nhận</span></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">PK_TIM_02</span></td>
+                <td><strong>Phòng Khám Tim mạch 02 (Tầng 2)</strong></td>
+                <td>BS. Nguyễn Thị Lan</td>
+                <td>35 lượt</td>
+                <td>5 bệnh nhân</td>
+                <td><span class="badge badge-active">Đang tiếp nhận</span></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">PK_SAN_01</span></td>
+                <td><strong>Phòng Khám Sản phụ khoa (Tầng 3)</strong></td>
+                <td>BS. Lê Minh Tuấn</td>
+                <td>29 lượt</td>
+                <td>4 bệnh nhân</td>
+                <td><span class="badge badge-active">Đang tiếp nhận</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 2: QUẢN LÝ NGƯỜI DÙNG & PHÂN QUYỀN
+           ========================================================= -->
+      <section id="usersTab" class="tab-section active">
+        <div class="page-head">
+          <div>
+            <h1>Quản lý người dùng</h1>
+            <p>Tạo tài khoản, gán vai trò phân quyền (Bác sĩ/Tiếp đón, Bệnh nhân, Quản trị viên) và kiểm soát trạng thái hoạt động</p>
+          </div>
+          <button id="openAddUserModalBtn" class="btn btn-primary">+ Thêm người dùng</button>
+        </div>
+
+        <div class="kpi-grid-3">
+          <div class="kpi-card">
+            <div class="label">Bệnh nhân đã kích hoạt</div>
+            <div class="value">148</div>
+            <div class="note">Tài khoản bệnh nhân ngoại trú</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Bác sĩ &amp; Nhân viên tiếp đón</div>
+            <div class="value">32</div>
+            <div class="note">Tài khoản phụ trách phòng khám</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Phân quyền tập trung</div>
+            <div class="value blue">3 vai trò</div>
+            <div class="note">Admin · Doctor/Staff · Patient</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="toolbar">
+            <div class="pill-group">
+              <button class="pill-btn active" data-role-filter="all">Tất cả người dùng</button>
+              <button class="pill-btn" data-role-filter="doctor">Bác sĩ / Tiếp đón</button>
+              <button class="pill-btn" data-role-filter="patient">Bệnh nhân</button>
+              <button class="pill-btn" data-role-filter="admin">Quản trị viên</button>
+            </div>
+            <input type="text" id="searchUserInput" class="search-input" placeholder="Tìm mã tài khoản, họ tên, email..." />
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Mã TK</th>
+                <th>Họ tên &amp; Email</th>
+                <th>Vai trò (Phân quyền)</th>
+                <th>Khoa / Phòng khám</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+              <tr>
+                <td><span class="code-link">BN001</span></td>
+                <td><strong>Nguyễn Minh Anh</strong><span class="sub-email">minhanh.bn@gmail.com</span></td>
+                <td><select class="role-select"><option selected>Bệnh nhân</option><option>Bác sĩ / Tiếp đón</option><option>Quản trị viên</option></select></td>
+                <td>Khoa Khám bệnh</td>
+                <td><span class="badge badge-active">Hoạt động</span></td>
+                <td><button class="action-btn btn-lock">Khóa</button></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">BS004</span></td>
+                <td><strong>BS. Trần Văn Hùng</strong><span class="sub-email">hungtv.bs@anlaohospital.vn</span></td>
+                <td><select class="role-select"><option>Bệnh nhân</option><option selected>Bác sĩ / Tiếp đón</option><option>Quản trị viên</option></select></td>
+                <td>Phòng Khám Nội 01</td>
+                <td><span class="badge badge-active">Hoạt động</span></td>
+                <td><button class="action-btn btn-lock">Khóa</button></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">QT01</span></td>
+                <td><strong>Quản trị viên hệ thống</strong><span class="sub-email">admin.qt@anlaohospital.vn</span></td>
+                <td><select class="role-select"><option>Bệnh nhân</option><option>Bác sĩ / Tiếp đón</option><option selected>Quản trị viên</option></select></td>
+                <td>Phòng CNTT &amp; Hệ thống</td>
+                <td><span class="badge badge-active">Hoạt động</span></td>
+                <td><button class="action-btn btn-lock">Khóa</button></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">BN005</span></td>
+                <td><strong>Lê Thị Thu Hà</strong><span class="sub-email">thuha.le@gmail.com</span></td>
+                <td><select class="role-select"><option selected>Bệnh nhân</option><option>Bác sĩ / Tiếp đón</option></select></td>
+                <td>Phòng Khám Sản</td>
+                <td><span class="badge badge-locked">Đã khóa</span></td>
+                <td><button class="action-btn btn-unlock">Mở</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 3: DANH MỤC KHOA / PHÒNG KHÁM
+           ========================================================= -->
+      <section id="departmentsTab" class="tab-section">
+        <div class="page-head">
+          <div>
+            <h1>Danh mục Khoa / Phòng khám</h1>
+            <p>Quản lý danh sách phòng khám chuyên khoa, điểm đặt mã QR tiếp đón và bác sĩ phụ trách</p>
+          </div>
+          <button type="button" id="openAddDeptModalBtn" class="btn btn-primary">+ Thêm Khoa / Phòng</button>
+        </div>
+
+        <div class="kpi-grid-3">
+          <div class="kpi-card">
+            <div class="label">Tổng số Chuyên khoa</div>
+            <div class="value">8 khoa</div>
+            <div class="note">Khối Khám bệnh Ngoại trú</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Phòng khám gắn điểm QR</div>
+            <div class="value blue">14 phòng</div>
+            <div class="note">Đã niêm yết bảng mã QR tại cửa</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Quầy tiếp đón trung tâm</div>
+            <div class="value green">2 quầy</div>
+            <div class="note">Sảnh Tầng 1 – Khu A &amp; Khu B</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="toolbar">
+            <div class="pill-group">
+              <button class="pill-btn active">Tất cả khu vực</button>
+              <button class="pill-btn">Tầng 1 (Tiếp đón)</button>
+              <button class="pill-btn">Tầng 2 (Nội - Tim mạch)</button>
+              <button class="pill-btn">Tầng 3 (Sản - Nhi)</button>
+            </div>
+            <input type="text" class="search-input" placeholder="Tìm mã phòng, tên khoa, bác sĩ..." />
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Mã phòng</th>
+                <th>Tên Khoa / Phòng khám</th>
+                <th>Vị trí</th>
+                <th>Bác sĩ trưởng phòng</th>
+                <th>Định vị khu vực</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="deptTableBody">
+              <tr>
+                <td><span class="code-link">PK_NOI_01</span></td>
+                <td><strong>Phòng Khám Nội 01</strong><span class="sub-email">Khoa Khám Nội tổng quát</span></td>
+                <td>Tầng 2 – Khu A</td>
+                <td>BS. Trần Văn Hùng</td>
+                <td><code>ZONE_A_T2</code> (Bán kính 50m)</td>
+                <td><span class="badge badge-active">Hoạt động</span></td>
+                <td><button class="action-btn btn-soft-blue" onclick="alert('Đang mở cấu hình phòng PK_NOI_01')">Sửa</button></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">PK_TIM_02</span></td>
+                <td><strong>Phòng Khám Tim mạch 02</strong><span class="sub-email">Chuyên khoa Tim mạch &amp; Huyết áp</span></td>
+                <td>Tầng 2 – Khu B</td>
+                <td>BS. Nguyễn Thị Lan</td>
+                <td><code>ZONE_B_T2</code> (Bán kính 50m)</td>
+                <td><span class="badge badge-active">Hoạt động</span></td>
+                <td><button class="action-btn btn-soft-blue" onclick="alert('Đang mở cấu hình phòng PK_TIM_02')">Sửa</button></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">PK_SAN_01</span></td>
+                <td><strong>Phòng Khám Sản phụ khoa</strong><span class="sub-email">Khoa Sản &amp; Chăm sóc sức khỏe sinh sản</span></td>
+                <td>Tầng 3 – Khu A</td>
+                <td>BS. Lê Minh Tuấn</td>
+                <td><code>ZONE_A_T3</code> (Bán kính 50m)</td>
+                <td><span class="badge badge-active">Hoạt động</span></td>
+                <td><button class="action-btn btn-soft-blue" onclick="alert('Đang mở cấu hình phòng PK_SAN_01')">Sửa</button></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">PK_TIEPDON</span></td>
+                <td><strong>Quầy Tiếp đón Trung tâm</strong><span class="sub-email">Phân luồng bệnh nhân tái khám</span></td>
+                <td>Tầng 1 – Sảnh chính</td>
+                <td>ĐD. Hoàng Thị Mai</td>
+                <td><code>ZONE_MAIN_T1</code> (Bán kính 80m)</td>
+                <td><span class="badge badge-active">Hoạt động</span></td>
+                <td><button class="action-btn btn-soft-blue" onclick="alert('Đang mở cấu hình Quầy tiếp đón')">Sửa</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 4: GIÁM SÁT PHIÊN QR TOÀN VIỆN
+           ========================================================= -->
+      <section id="qrMonitorTab" class="tab-section">
+        <div class="page-head">
+          <div>
+            <h1>Giám sát phiên QR toàn viện</h1>
+            <p>Theo dõi trạng thái các phiên tiếp đón QR đang mở tại các khoa phòng và đóng phiên khẩn cấp khi cần</p>
+          </div>
+          <span class="badge badge-active" style="padding:8px 16px; font-size:13px;">● Hệ thống QR hoạt động ổn định</span>
+        </div>
+
+        <div class="kpi-grid-3">
+          <div class="kpi-card">
+            <div class="label">Phiên QR đang mở</div>
+            <div class="value green">6 phiên</div>
+            <div class="note">Đang tiếp nhận bệnh nhân quét mã</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Phiên đã đóng hôm nay</div>
+            <div class="value">4 phiên</div>
+            <div class="note">Đã hoàn tất ca khám sáng</div>
+          </div>
+          <div class="kpi-card">
+            <div class="label">Cảnh báo quét sai phòng</div>
+            <div class="value amber">3 lượt</div>
+            <div class="note">Đã hướng dẫn bệnh nhân chuyển đúng cửa</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="card-head-row">
+            <h3>Danh sách phiên tiếp đón QR trong ngày</h3>
+            <span>Tự động đồng bộ từ Cổng Bác sĩ &amp; Tiếp đón</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Session ID</th>
+                <th>Tên phiên &amp; Phòng khám</th>
+                <th>Bác sĩ tạo phiên</th>
+                <th>Khung giờ hiệu lực (Mốc trễ)</th>
+                <th>Đã check-in</th>
+                <th>Trạng thái</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="code-link">SES_20261015_N01</span></td>
+                <td><strong>Tiếp đón Khám Nội – Ca sáng</strong><span class="sub-email">PK_NOI_01 · Phòng Khám Nội 01</span></td>
+                <td>BS. Trần Văn Hùng</td>
+                <td>07:30 – 11:30 <strong>(Trễ sau 08:30)</strong></td>
+                <td><strong>42 bệnh nhân</strong></td>
+                <td><span class="badge badge-active">● Đang mở</span></td>
+                <td><button class="action-btn btn-lock" onclick="this.closest('tr').querySelector('.badge').className='badge badge-gray'; this.closest('tr').querySelector('.badge').textContent='Đã đóng'; this.remove();">Đóng phiên</button></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">SES_20261015_T02</span></td>
+                <td><strong>Tiếp đón Tim mạch – Ca sáng</strong><span class="sub-email">PK_TIM_02 · Phòng Khám Tim mạch 02</span></td>
+                <td>BS. Nguyễn Thị Lan</td>
+                <td>07:30 – 11:30 <strong>(Trễ sau 08:30)</strong></td>
+                <td><strong>35 bệnh nhân</strong></td>
+                <td><span class="badge badge-active">● Đang mở</span></td>
+                <td><button class="action-btn btn-lock" onclick="this.closest('tr').querySelector('.badge').className='badge badge-gray'; this.closest('tr').querySelector('.badge').textContent='Đã đóng'; this.remove();">Đóng phiên</button></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">SES_20261015_S01</span></td>
+                <td><strong>Tái khám Sản phụ khoa</strong><span class="sub-email">PK_SAN_01 · Phòng Khám Sản</span></td>
+                <td>BS. Lê Minh Tuấn</td>
+                <td>08:00 – 11:30 <strong>(Trễ sau 09:00)</strong></td>
+                <td><strong>29 bệnh nhân</strong></td>
+                <td><span class="badge badge-active">● Đang mở</span></td>
+                <td><button class="action-btn btn-lock" onclick="this.closest('tr').querySelector('.badge').className='badge badge-gray'; this.closest('tr').querySelector('.badge').textContent='Đã đóng'; this.remove();">Đóng phiên</button></td>
+              </tr>
+              <tr>
+                <td><span class="code-link">SES_20261014_N01</span></td>
+                <td><strong>Tiếp đón Khám Nội – Ca chiều</strong><span class="sub-email">PK_NOI_01 · Phòng Khám Nội 01</span></td>
+                <td>BS. Trần Văn Hùng</td>
+                <td>13:30 – 16:30 (Trễ sau 14:30)</td>
+                <td>38 bệnh nhân</td>
+                <td><span class="badge badge-gray">Đã đóng</span></td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 5: NHẬT KÝ CHECK-IN TÁI KHÁM
+           ========================================================= -->
+      <section id="checkinLogsTab" class="tab-section">
+        <div class="page-head">
+          <div>
+            <h1>Nhật ký check-in tái khám</h1>
+            <p>Tra cứu lịch sử quét mã QR của bệnh nhân, phân loại giờ đến và trạng thái xử lý tại phòng khám</p>
+          </div>
+          <button type="button" onclick="alert('Đã xuất file Nhật ký check-in (.CSV)!')" class="btn btn-outline">
+            <i class="fa-solid fa-download"></i> Xuất dữ liệu CSV
+          </button>
+        </div>
+
+        <div class="panel-card">
+          <div class="toolbar">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <select id="logClinicFilter" class="filter-select" style="width:auto;">
+                <option value="all">Tất cả phòng khám</option>
+                <option value="PK_NOI_01">Phòng Khám Nội 01</option>
+                <option value="PK_TIM_02">Phòng Khám Tim mạch 02</option>
+                <option value="PK_SAN_01">Phòng Khám Sản</option>
+              </select>
+              <select id="logPunctualityFilter" class="filter-select" style="width:auto;">
+                <option value="all">Tất cả phân loại giờ</option>
+                <option value="on_time">Đúng hẹn (on_time)</option>
+                <option value="late">Trễ hẹn (late)</option>
+              </select>
+            </div>
+            <input type="text" id="logSearchInput" class="search-input" placeholder="Tìm mã BN, họ tên bệnh nhân..." />
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Thời gian quét</th>
+                <th>Mã BN</th>
+                <th>Họ tên bệnh nhân</th>
+                <th>Phòng khám</th>
+                <th>Mã phiên QR</th>
+                <th>Phân loại giờ</th>
+                <th>Trạng thái khám</th>
+              </tr>
+            </thead>
+            <tbody id="checkinLogsTableBody">
+              <tr>
+                <td>15/10/2026 · <strong>07:48:12</strong></td>
+                <td><span class="code-link">BN001</span></td>
+                <td><strong>Phạm Thị Tuyết Ngân</strong></td>
+                <td>Phòng Khám Nội 01</td>
+                <td><code>SES_20261015_N01</code></td>
+                <td><span class="badge badge-active">Đúng hẹn</span></td>
+                <td><span class="badge badge-blue">Đang chờ</span></td>
+              </tr>
+              <tr>
+                <td>15/10/2026 · <strong>07:55:04</strong></td>
+                <td><span class="code-link">BN102</span></td>
+                <td><strong>Lê Văn Cường</strong></td>
+                <td>Phòng Khám Nội 01</td>
+                <td><code>SES_20261015_N01</code></td>
+                <td><span class="badge badge-active">Đúng hẹn</span></td>
+                <td><span class="badge badge-amber">Đang khám</span></td>
+              </tr>
+              <tr>
+                <td>15/10/2026 · <strong>08:12:39</strong></td>
+                <td><span class="code-link">BN103</span></td>
+                <td><strong>Vũ Thị Làn Hoa</strong></td>
+                <td>Phòng Khám Tim mạch 02</td>
+                <td><code>SES_20261015_T02</code></td>
+                <td><span class="badge badge-active">Đúng hẹn</span></td>
+                <td><span class="badge badge-gray">Hoàn tất</span></td>
+              </tr>
+              <tr>
+                <td>15/10/2026 · <strong>08:41:15</strong></td>
+                <td><span class="code-link">BN108</span></td>
+                <td><strong>Nguyễn Đức Mạnh</strong></td>
+                <td>Phòng Khám Nội 01</td>
+                <td><code>SES_20261015_N01</code></td>
+                <td><span class="badge badge-amber">Trễ hẹn</span></td>
+                <td><span class="badge badge-blue">Đang chờ</span></td>
+              </tr>
+              <tr>
+                <td>15/10/2026 · <strong>08:46:50</strong></td>
+                <td><span class="code-link">BN114</span></td>
+                <td><strong>Trần Thu Trang</strong></td>
+                <td>Phòng Khám Sản</td>
+                <td><code>SES_20261015_S01</code></td>
+                <td><span class="badge badge-amber">Trễ hẹn</span></td>
+                <td><span class="badge badge-blue">Đang chờ</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 6: CẤU HÌNH HỆ THỐNG
+           ========================================================= -->
+      <section id="settingsTab" class="tab-section">
+        <div class="page-head">
+          <div>
+            <h1>Cấu hình hệ thống tiếp đón QR</h1>
+            <p>Thiết lập quy tắc xác thực mã QR, mốc thời gian tính trễ hẹn và thông tin đơn vị bệnh viện</p>
+          </div>
+          <button type="button" id="saveHospitalSettingsBtn" class="btn btn-primary">
+            <i class="fa-solid fa-floppy-disk"></i> Lưu cấu hình
+          </button>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card" style="margin-bottom:0;">
+            <div class="card-head-row">
+              <h3>Thông tin Bệnh viện &amp; Vận hành</h3>
+            </div>
+            <div class="form-group">
+              <label>Tên đơn vị y tế</label>
+              <input type="text" class="form-control" value="Bệnh viện Đa khoa Quốc tế An Lão" />
+            </div>
+            <div class="form-group">
+              <label>Tên miền Cổng Bệnh nhân (HTTPS)</label>
+              <input type="text" class="form-control" value="https://anlao-hospital-qr.web.app/patient" />
+            </div>
+            <div class="form-group">
+              <label>Khung giờ tiếp nhận ca sáng / ca chiều</label>
+              <input type="text" class="form-control" value="Sáng: 07:30 – 11:30 · Chiều: 13:30 – 16:30" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label>Hotline hỗ trợ kỹ thuật nội bộ</label>
+              <input type="text" class="form-control" value="1900 (Phòng CNTT – Tầng 1)" />
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-bottom:0;">
+            <div class="card-head-row">
+              <h3>Quy tắc kiểm soát Check-in QR</h3>
+            </div>
+            <div class="form-group">
+              <label>Thời gian ân hạn trước khi tính "Trễ hẹn" (phút)</label>
+              <select class="form-control">
+                <option value="30">30 phút sau giờ hẹn</option>
+                <option value="60" selected>60 phút sau giờ mở phiên (Mặc định)</option>
+                <option value="90">90 phút sau giờ mở phiên</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Bán kính xác thực vị trí khuôn viên bệnh viện (mét)</label>
+              <input type="number" class="form-control" value="120" />
+            </div>
+
+            <label class="toggle-row">
+              <span>Chống quét trùng lặp (giữ lượt check-in đầu tiên trong phiên)</span>
+              <input type="checkbox" checked />
+            </label>
+            <label class="toggle-row">
+              <span>Tự động đồng bộ danh sách chờ lên màn hình Bác sĩ (Realtime)</span>
+              <input type="checkbox" checked />
+            </label>
+            <label class="toggle-row" style="margin-bottom:0;">
+              <span>Cho phép nhân viên quầy tiếp đón check-in hộ bệnh nhân cao tuổi</span>
+              <input type="checkbox" checked />
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL THÊM KHOA / PHÒNG KHÁM -->
+  <div id="addDeptModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Thêm Khoa / Phòng khám mới</h3>
+        <button class="modal-close" id="closeDeptModalBtn">&times;</button>
+      </div>
+      <form id="createDeptForm">
+        <div class="form-group">
+          <label>Mã phòng khám</label>
+          <input type="text" id="newDeptCode" class="form-control" placeholder="VD: PK_NHI_01" required />
+        </div>
+        <div class="form-group">
+          <label>Tên Khoa / Phòng khám</label>
+          <input type="text" id="newDeptName" class="form-control" placeholder="VD: Phòng Khám Nhi 01" required />
+        </div>
+        <div class="form-group">
+          <label>Vị trí tầng / khu</label>
+          <input type="text" id="newDeptFloor" class="form-control" placeholder="VD: Tầng 3 – Khu B" required />
+        </div>
+        <div class="form-group">
+          <label>Bác sĩ phụ trách</label>
+          <input type="text" id="newDeptDoctor" class="form-control" placeholder="VD: BS. Phạm Văn Nam" required />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+          <button type="button" class="btn btn-outline" id="cancelDeptModalBtn">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu phòng khám</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const breadcrumbTitles = {
+        overviewTab: "Quản trị viên / Thống kê tổng quan toàn viện",
+        usersTab: "Quản trị viên / Quản lý người dùng & Phân quyền",
+        departmentsTab: "Quản trị viên / Danh mục Khoa & Phòng khám",
+        qrMonitorTab: "Quản trị viên / Giám sát phiên QR thời gian thực",
+        checkinLogsTab: "Quản trị viên / Nhật ký check-in tái khám",
+        settingsTab: "Quản trị viên / Cấu hình hệ thống"
+      };
+
+      document.querySelectorAll(".nav-item[data-tab]").forEach((item) => {
+        item.addEventListener("click", () => {
+          const id = item.dataset.tab;
+          document.querySelectorAll(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.tab === id));
+          document.querySelectorAll(".tab-section").forEach((s) => s.classList.toggle("active", s.id === id));
+          const bc = document.getElementById("topBreadcrumb");
+          if (bc) bc.textContent = breadcrumbTitles[id] || "Quản trị viên";
+        });
+      });
+
+      const deptModal = document.getElementById("addDeptModal");
+      document.getElementById("openAddDeptModalBtn")?.addEventListener("click", () => deptModal.classList.add("open"));
+      document.getElementById("closeDeptModalBtn")?.addEventListener("click", () => deptModal.classList.remove("open"));
+      document.getElementById("cancelDeptModalBtn")?.addEventListener("click", () => deptModal.classList.remove("open"));
+
+      document.getElementById("createDeptForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const code = document.getElementById("newDeptCode").value.trim().toUpperCase();
+        const name = document.getElementById("newDeptName").value.trim();
+        const floor = document.getElementById("newDeptFloor").value.trim();
+        const doctor = document.getElementById("newDeptDoctor").value.trim();
+
+        const tbody = document.getElementById("deptTableBody");
+        if (tbody) {
+          tbody.insertAdjacentHTML("afterbegin", `
+            <tr>
+              <td><span class="code-link">${code}</span></td>
+              <td><strong>${name}</strong><span class="sub-email">Chuyên khoa mới thêm</span></td>
+              <td>${floor}</td>
+              <td>${doctor}</td>
+              <td><code>ZONE_NEW</code> (Bán kính 50m)</td>
+              <td><span class="badge badge-active">Hoạt động</span></td>
+              <td><button class="action-btn btn-soft-blue">Sửa</button></td>
+            </tr>
+          `);
+        }
+        deptModal.classList.remove("open");
+        e.target.reset();
+      });
+
+      document.getElementById("logSearchInput")?.addEventListener("input", (e) => {
+        const kw = e.target.value.toLowerCase();
+        document.querySelectorAll("#checkinLogsTableBody tr").forEach((tr) => {
+          tr.style.display = tr.textContent.toLowerCase().includes(kw) ? "" : "none";
+        });
+      });
+
+      document.getElementById("saveHospitalSettingsBtn")?.addEventListener("click", () => {
+        alert("Đã lưu cấu hình hệ thống tiếp đón QR thành công!");
+      });
+    })();
+  </script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

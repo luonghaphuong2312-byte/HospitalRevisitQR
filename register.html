@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký hồ sơ bệnh nhân - Bệnh viện ĐKQT An Lão</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/hospital-ui.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-left">
+      <div class="brand-box">
+        <div class="hospital-cross-icon"><div class="cross-shape"></div></div>
+        <div class="brand-title">
+          <h2>BỆNH VIỆN ĐA KHOA QUỐC TẾ AN LÃO</h2>
+          <span>HỆ THỐNG TIẾP ĐÓN &amp; TÁI KHÁM QR</span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-tag">HỒ SƠ SỨC KHỎE ĐIỆN TỬ · TIẾP ĐÓN THÔNG MINH</div>
+        <h1 class="hero-title">Chủ động lịch tái khám mọi lúc.</h1>
+        <p class="hero-desc">
+          Liên kết mã hồ sơ bệnh nhân trên giấy hẹn tái khám để quét mã QR check-in không cần xếp hàng lấy số.
+        </p>
+
+        <div class="feature-box">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="fa-solid fa-notes-medical"></i></div>
+            <div>
+              <h4>Đồng bộ sổ khám bệnh</h4>
+              <p>Lưu trữ lịch sử tái khám &amp; thông báo phòng khám</p>
+            </div>
+          </div>
+          <ul class="step-list">
+            <li><span class="step-num">1</span> Nhập họ tên và Mã bệnh nhân trên phiếu hẹn</li>
+            <li><span class="step-num">2</span> Xác thực tài khoản qua Email / Số điện thoại</li>
+            <li><span class="step-num">3</span> Sử dụng ngay để quét QR tại cửa phòng khám</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="auth-footer-left">
+        © 2026 Phòng CNTT · Bệnh viện Đa khoa Quốc tế An Lão
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="form-container" style="max-width:470px; padding:26px 32px;">
+        <span class="portal-badge">ĐĂNG KÝ BỆNH NHÂN</span>
+        <h2 class="form-title">Kích hoạt tài khoản tái khám</h2>
+        <p class="form-subtitle">
+          Nhập thông tin trùng khớp với giấy hẹn tái khám hoặc CCCD của bệnh nhân.
+        </p>
+
+        <div id="authMessage" class="status-alert"></div>
+
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="fullName">Họ và tên bệnh nhân</label>
+            <input type="text" id="fullName" class="form-control" placeholder="VD: Phạm Thị Tuyết Ngân" required />
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div class="form-group">
+              <label for="userCode">Mã bệnh nhân / CCCD</label>
+              <input type="text" id="userCode" class="form-control" placeholder="VD: BN001" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Số điện thoại</label>
+              <input type="tel" id="phone" class="form-control" placeholder="0912 345 678" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email nhận thông báo lịch hẹn</label>
+            <input type="email" id="email" class="form-control" placeholder="benhnhan@gmail.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <div class="input-wrapper">
+              <input type="password" id="password" class="form-control" placeholder="Tạo mật khẩu tối thiểu 8 ký tự" required />
+              <i class="fa-regular fa-eye toggle-pwd" data-target="password"></i>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Xác nhận mật khẩu</label>
+            <div class="input-wrapper">
+              <input type="password" id="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" required />
+              <i class="fa-regular fa-eye toggle-pwd" data-target="confirmPassword"></i>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary" style="width:100%;">
+            Hoàn tất đăng ký <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="switch-auth">
+          Đã có tài khoản? <a href="index.html">Đăng nhập ngay</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

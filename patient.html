@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Bệnh nhân - Bệnh viện ĐKQT An Lão</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/hospital-ui.css" />
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body class="patient-mobile-body">
+  <div class="showcase-header">
+    <h1>CỔNG BỆNH NHÂN TÁI KHÁM TRỰC TUYẾN</h1>
+    <p>Quét mã QR tại quầy tiếp đón hoặc cửa phòng khám để xác nhận đến khám tức thì</p>
+  </div>
+
+  <div class="phone-frame">
+    <!-- THANH ĐỊA CHỈ TRÌNH DUYỆT HTTPS -->
+    <div class="browser-url-bar">
+      <i class="fa-solid fa-lock"></i> anlao-hospital-qr.web.app/patient
+    </div>
+
+    <!-- HEADER XANH DƯƠNG -->
+    <div class="app-header-blue">
+      <span id="patientHeaderTitle">Bệnh viện ĐKQT An Lão · BN001</span>
+      <i class="fa-solid fa-right-from-bracket" id="logoutBtn" title="Đăng xuất" style="cursor:pointer;"></i>
+    </div>
+
+    <!-- THANH ĐIỀU HƯỚNG 3 CHỨC NĂNG -->
+    <div class="mobile-subnav">
+      <button type="button" class="active" data-mview="scannerStageView"><i class="fa-solid fa-qrcode"></i> Quét QR</button>
+      <button type="button" data-mview="historyView"><i class="fa-regular fa-clock"></i> Lịch sử khám</button>
+      <button type="button" data-mview="rescheduleView"><i class="fa-regular fa-calendar"></i> Đổi lịch hẹn</button>
+    </div>
+
+    <!-- =========================================================
+         MÀN HÌNH (A): CAMERA QUÉT MÃ QR CHECK-IN
+         ========================================================= -->
+    <div id="scannerStageView" class="mobile-view">
+      <div class="phone-body">
+        <div class="appointment-banner">
+          <i class="fa-solid fa-bell" style="color:#D97706; font-size:15px;"></i>
+          <div id="patientAppointmentBanner">
+            <strong>Lịch tái khám hôm nay:</strong> Đang tải khung giờ từ phòng khám...
+          </div>
+        </div>
+
+        <div class="scan-prompt">Đưa mã QR vào khung ngắm để check-in</div>
+
+        <div class="camera-box" id="cameraPlaceholderBg">
+          <div id="patientQrReader"></div>
+          <div class="reticle-frame" id="scanReticleOverlay">
+            <div class="laser-line"></div>
+          </div>
+          <div class="camera-status-text">Camera sau sẵn sàng quét mã...</div>
+        </div>
+
+        <div class="camera-controls">
+          <button type="button" id="startCameraBtn" class="btn-cam-active">
+            <i class="fa-solid fa-camera"></i> Bật camera sau
+          </button>
+          <button type="button" id="closeCameraBtn">
+            <i class="fa-solid fa-stop"></i> Tắt camera
+          </button>
+        </div>
+
+        <div class="patient-info-pill">
+          <strong id="patientNameDisplay">Bệnh nhân: Nguyễn Minh Anh</strong>
+          <span id="patientCodeDisplay">Mã hồ sơ: BN001 · Sẵn sàng quét mã</span>
+        </div>
+
+        <button type="button" id="openHistoryViewBtn" class="btn-soft-full">
+          Xem lịch sử các lần đến khám
+        </button>
+
+        <div class="quick-bar">
+          <input type="text" id="manualTokenInput" placeholder="Mã phiên (VD: SES_20261015_N01)" value="SES_20261015_N01" />
+          <button type="button" id="verifyTokenBtn">Check-in</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MÀN HÌNH (B): PHIẾU XÁC NHẬN CHECK-IN THÀNH CÔNG
+         ========================================================= -->
+    <div id="resultSuccessView" class="mobile-view" style="display: none;">
+      <div class="app-header-green">XÁC NHẬN ĐẾN KHÁM THÀNH CÔNG</div>
+
+      <div class="phone-body">
+        <div class="success-check-circle"><i class="fa-solid fa-check"></i></div>
+        <div class="success-title">Check-in hợp lệ!</div>
+
+        <div class="ticket-card">
+          <div class="ticket-field">
+            <span>Họ tên bệnh nhân:</span>
+            <strong id="ticketPatientName">Nguyễn Minh Anh</strong>
+          </div>
+          <div class="ticket-field">
+            <span>Mã bệnh nhân:</span>
+            <strong id="ticketPatientCode">BN001</strong>
+          </div>
+          <div class="ticket-field">
+            <span>Khoa / Phòng khám:</span>
+            <strong id="ticketRoomName">Phòng Khám Nội 01 (Tầng 2)</strong>
+          </div>
+          <div class="ticket-field">
+            <span>Thời gian quét mã:</span>
+            <strong id="ticketScanTime">15/10/2026 · 07:48:12</strong>
+          </div>
+          <div class="ticket-field">
+            <span>Trạng thái giờ đến:</span>
+            <strong id="ticketPunctuality" class="text-green">Đúng hẹn (on_time)</strong>
+          </div>
+          <div class="ticket-field">
+            <span>Trạng thái tiếp nhận:</span>
+            <strong class="text-blue">Đang chờ gọi khám (waiting)</strong>
+          </div>
+        </div>
+
+        <button type="button" id="backToHomeFromTicketBtn" class="btn-primary-full">
+          Hoàn tất &amp; Về trang chủ
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MÀN HÌNH LỖI CHECK-IN
+         ========================================================= -->
+    <div id="resultFailView" class="mobile-view" style="display: none;">
+      <div class="app-header-green" style="background:#DC2626;">KHÔNG THỂ XÁC NHẬN</div>
+      <div class="phone-body">
+        <div class="success-check-circle" style="background:#FEE2E2; border-color:#DC2626; color:#DC2626;">
+          <i class="fa-solid fa-xmark"></i>
+        </div>
+        <div class="success-title" style="color:#DC2626;">Mã QR không hợp lệ!</div>
+        <p id="failLocationDetail" style="font-size:13px; color:#475569; margin-bottom:16px;">
+          Phiên tiếp đón đã đóng hoặc sai phòng khám trên lịch hẹn.
+        </p>
+        <button type="button" id="retryScanBtn" class="btn-primary-full">Thử quét lại</button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MÀN HÌNH LỊCH SỬ CÁC LẦN ĐẾN KHÁM
+         ========================================================= -->
+    <div id="historyView" class="mobile-view" style="display: none;">
+      <div class="phone-body" style="text-align:left;">
+        <h3 style="font-size:15px; font-weight:800; margin-bottom:12px;">Lịch sử tái khám của bạn</h3>
+        <div id="revisitHistoryList">
+          <div class="history-item">
+            <strong>Phòng Khám Nội 01 (Tầng 2)</strong>
+            <span>15/10/2026 · 07:48:12 — <strong style="color:#15803D; display:inline;">Đúng hẹn</strong></span>
+          </div>
+          <div class="history-item">
+            <strong>Phòng Khám Nội 01 (Tầng 2)</strong>
+            <span>14/09/2026 · 08:42:10 — <strong style="color:#D97706; display:inline;">Trễ hẹn</strong></span>
+          </div>
+          <div class="history-item">
+            <strong>Phòng Khám Tim mạch 02 (Tầng 2)</strong>
+            <span>10/08/2026 · 07:55:00 — <strong style="color:#15803D; display:inline;">Đúng hẹn</strong></span>
+          </div>
+        </div>
+        <button type="button" id="backFromHistoryBtn" class="btn-primary-full" style="margin-top:8px;">
+          Quay lại màn hình quét QR
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         MÀN HÌNH XIN DỜI LỊCH TÁI KHÁM
+         ========================================================= -->
+    <div id="rescheduleView" class="mobile-view" style="display: none;">
+      <div class="phone-body" style="text-align:left;">
+        <h3 style="font-size:15px; font-weight:800; margin-bottom:12px;">Đăng ký đổi lịch tái khám</h3>
+        <form id="rescheduleForm">
+          <div class="form-group">
+            <label>Phòng khám tái khám</label>
+            <select id="clinicSelect" class="form-control">
+              <option value="PK_NOI_01" data-doctor="BS. Lương Hà Phương" selected>Phòng Khám Nội 01 · BS. Lương Hà Phương</option>
+              <option value="PK_TIM_02" data-doctor="BS. Nguyễn Thị Lan">Phòng Khám Tim mạch 02 · BS. Nguyễn Thị Lan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ngày hẹn mới mong muốn</label>
+            <input type="text" id="newDateInput" class="form-control" value="18/10/2026" required />
+          </div>
+          <div class="form-group">
+            <label>Ghi chú gửi bác sĩ</label>
+            <textarea rows="3" class="form-control" required>Xin phép dời lịch tái khám sang sáng ngày 18/10/2026.</textarea>
+          </div>
+          <button type="submit" class="btn-primary-full">Gửi yêu cầu đổi lịch</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const views = ["scannerStageView", "resultSuccessView", "resultFailView", "historyView", "rescheduleView"];
+      const navBtns = document.querySelectorAll(".mobile-subnav button");
+
+      function showMobileView(id) {
+        views.forEach((v) => {
+          const el = document.getElementById(v);
+          if (el) el.style.display = v === id ? "block" : "none";
+        });
+        navBtns.forEach((b) => b.classList.toggle("active", b.dataset.mview === id));
+      }
+
+      navBtns.forEach((btn) => btn.addEventListener("click", () => showMobileView(btn.dataset.mview)));
+      document.getElementById("backToHomeFromTicketBtn")?.addEventListener("click", () => showMobileView("scannerStageView"));
+      document.getElementById("retryScanBtn")?.addEventListener("click", () => showMobileView("scannerStageView"));
+      document.getElementById("openHistoryViewBtn")?.addEventListener("click", () => showMobileView("historyView"));
+      document.getElementById("backFromHistoryBtn")?.addEventListener("click", () => showMobileView("scannerStageView"));
+    })();
+  </script>
+  <script type="module" src="js/patient.js"></script>
+</body>
+</html>
