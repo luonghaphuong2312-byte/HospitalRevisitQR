@@ -285,12 +285,33 @@ document.getElementById("logoutBtn")?.addEventListener("click", async () => {
   window.location.href = "index.html";
 });
 
-function listenActiveSessionTime() {
-  const banner = document.getElementById("patientAppointmentBanner");
-  if (!banner) {
-    console.warn("Không tìm thấy thẻ #patientAppointmentBanner ở tab Quét QR");
+// Hàm vẽ mã QR từ Session ID của bác sĩ
+function renderSessionQrOnPatient(sessionId) {
+  const qrBox = document.getElementById("patientSessionQrCanvas");
+  const idText = document.getElementById("patientSessionIdText");
+  if (!qrBox || !window.QRCode) return;
+
+  qrBox.innerHTML = ""; // Xóa mã cũ trước khi vẽ mã mới
+  if (!sessionId) {
+    if (idText) idText.textContent = "Chưa có phiên nào đang mở";
     return;
   }
+
+  new QRCode(qrBox, {
+    text: sessionId,
+    width: 150,
+    height: 150
+  });
+
+  if (idText) idText.textContent = `Session ID: ${sessionId}`;
+
+  // Tự động điền sẵn mã phiên vào ô check-in nhanh để tiện kiểm thử
+  const manualInput = document.getElementById("manualTokenInput");
+  if (manualInput) manualInput.value = sessionId;
+}
+
+function listenActiveSessionTime() {
+  const banner = document.getElementById("patientAppointmentBanner");
 
   const q = query(
     collection(db, "sessions"),
@@ -301,25 +322,37 @@ function listenActiveSessionTime() {
     q,
     (snapshot) => {
       if (snapshot.empty) {
-        banner.innerHTML = `<strong>Lịch tái khám hôm nay:</strong> Hiện chưa có phiên tiếp đón nào đang mở.`;
+        if (banner) {
+          banner.innerHTML = `<strong>Lịch tái khám hôm nay:</strong> Hiện chưa có phiên tiếp đón nào đang mở.`;
+        }
+        renderSessionQrOnPatient("");
         return;
       }
 
-      const docs = snapshot.docs.map((d) => d.data());
-      const activeSession = docs[docs.length - 1];
+      const lastDoc = snapshot.docs[snapshot.docs.length - 1];
+      const activeSession = lastDoc.data();
+      const activeSessionId = activeSession.sessionId || lastDoc.id;
 
-      const startTime = (activeSession.startAt || "").split(" ")[1] || activeSession.startAt || "--:--";
-      const lateTime = (activeSession.lateAfter || "").split(" ")[1] || activeSession.lateAfter || "--:--";
-      const endTime = (activeSession.endAt || "").split(" ")[1] || activeSession.endAt || "--:--";
+      // Vẽ lại đúng mã QR mà bác sĩ đã tạo
+      renderSessionQrOnPatient(activeSessionId);
 
-      banner.innerHTML = `
-        <strong>Lịch tái khám hôm nay:</strong> ${activeSession.clinicName || "Phòng Khám Nội 01"} · ${activeSession.doctorName || "BS. Lương Hà Phương"}
-        (${startTime} – ${endTime}, đúng hẹn trước ${lateTime})
-      `;
+      // Cập nhật banner khung giờ (giữ nguyên logic cũ của bạn)
+      if (banner) {
+        const startTime = (activeSession.startAt || "").split(" ")[1] || activeSession.startAt || "--:--";
+        const lateTime = (activeSession.lateAfter || "").split(" ")[1] || activeSession.lateAfter || "--:--";
+        const endTime = (activeSession.endAt || "").split(" ")[1] || activeSession.endAt || "--:--";
+
+        banner.innerHTML = `
+          <strong>Lịch tái khám hôm nay:</strong> ${activeSession.clinicName || "Phòng Khám Nội 01"} · ${activeSession.doctorName || "BS. Lương Hà Phương"}
+          (${startTime} – ${endTime}, đúng hẹn trước ${lateTime})
+        `;
+      }
     },
     (error) => {
       console.error("Lỗi đọc phiên từ Firestore:", error);
-      banner.innerHTML = `<strong>Lịch tái khám hôm nay:</strong> Không tải được giờ (Lỗi quyền Firestore: ${error.code}).`;
+      if (banner) {
+        banner.innerHTML = `<strong>Lịch tái khám hôm nay:</strong> Không tải được giờ (${error.code}).`;
+      }
     }
   );
 }
